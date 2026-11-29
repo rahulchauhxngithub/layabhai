@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Home() {
+  const { user } = useAuth();
   const [state, setState] = useState({ loading: true, data: null, error: null });
 
   useEffect(() => {
@@ -13,11 +16,26 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-xl px-6 py-16">
       <h1 className="text-3xl font-semibold">LayaBhai</h1>
-      <p className="mt-2 text-neutral-600">
-        Aap bolo, bhai laya. Setup check below.
-      </p>
+      <p className="mt-2 text-neutral-600">Aap bolo, bhai laya.</p>
 
-      <section className="mt-8 rounded-lg border border-neutral-300 bg-white p-5">
+      <div className="mt-6 flex gap-3">
+        {user ? (
+          <Link to="/dashboard" className="rounded-md bg-neutral-900 px-4 py-2 text-sm text-white hover:bg-neutral-700">
+            Go to dashboard
+          </Link>
+        ) : (
+          <>
+            <Link to="/register" className="rounded-md bg-neutral-900 px-4 py-2 text-sm text-white hover:bg-neutral-700">
+              Sign up
+            </Link>
+            <Link to="/login" className="rounded-md border border-neutral-300 px-4 py-2 text-sm hover:bg-neutral-100">
+              Log in
+            </Link>
+          </>
+        )}
+      </div>
+
+      <section className="mt-10 rounded-lg border border-neutral-300 bg-white p-5">
         <h2 className="font-medium">Server status</h2>
 
         {state.loading && <p className="mt-2 text-neutral-500">Checking...</p>}
